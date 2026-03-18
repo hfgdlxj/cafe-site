@@ -1,0 +1,132 @@
+---
+import { menuCategories } from '../data/menu';
+---
+
+<section id="menu" class="section menu-section">
+  <div class="container">
+    <div class="section-header section-header--right">
+      <h2 class="section-title-en">Menu</h2>
+      <p class="section-title-ja">メニュー</p>
+    </div>
+
+    <div class="menu-grid">
+      {menuCategories.map((cat, i) => (
+        <a href={cat.href} class={`menu-card menu-card--${cat.id}`}>
+          <img src={cat.image} alt={cat.titleJa} loading="lazy" />
+          <div class="menu-card-overlay"></div>
+          <div class="menu-card-text">
+            <span class="menu-card-en">{cat.titleEn}</span>
+            <span class="menu-card-ja">{cat.titleJa}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 1.2;
+  }
+
+  .menu-card {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    border-radius: 2px;
+  }
+
+  .menu-card--dessert {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .menu-card--drink {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .menu-card--food {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .menu-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .menu-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0) 60%
+    );
+    transition: background 0.3s;
+  }
+
+  .menu-card:hover .menu-card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.05) 70%
+    );
+  }
+
+  .menu-card-text {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    color: var(--c-white);
+    z-index: 2;
+  }
+
+  .menu-card-en {
+    display: block;
+    font-family: var(--f-heading);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .menu-card-ja {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    margin-top: 0.15rem;
+  }
+
+  @media (max-width: 768px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      aspect-ratio: auto;
+    }
+
+    .menu-card--food {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .menu-card {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

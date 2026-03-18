@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="私たちについて | Café de PARIS">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>About</h1>
+      <p>カフェ・ド・パリとは</p>
+    </div>
+  </div>
+
+  <section class="section about-free">
+    <div class="container about-free-inner">
+      <figure class="about-top-visual">
+        <img src="/images/menu/shop/shop1.jpg" alt="カフェ店内の風景" loading="lazy" />
+      </figure>
+
+      <div class="about-sections">
+        <section class="about-block">
+          <figure class="about-block-image">
+            <img src="/images/menu/shop/shop2.jpg" alt="カフェの入口と外観" loading="lazy" />
+          </figure>
+          <article class="about-block-text">
+            <p class="story-index">01</p>
+            <h2>はじまり</h2>
+            <h3>街の中で、ふっと立ち止まれる場所を。</h3>
+            <p>
+              Cafe de Paris は、忙しく流れていく毎日の中で、少しだけ気持ちをゆるめられる場所を作りたい、という思いから始まりました。
+            </p>
+            <p>
+              朝の通勤前、ランチのひととき、午後の休憩、誰かと過ごす小さな時間。特別な日だけではなく、いつもの日常の中で自然に立ち寄れる、そんな身近なカフェでありたいと考えています。
+            </p>
+            <p>
+              西新宿という街の中で、気軽さと心地よさを大切にしながら、毎日にそっと寄り添う場所を目指しています。
+            </p>
+          </article>
+        </section>
+
+        <section class="about-block about-block--reverse">
+          <figure class="about-block-image">
+            <img src="/images/menu/shop/shop3.jpg" alt="窓際の客席" loading="lazy" />
+          </figure>
+          <article class="about-block-text">
+            <p class="story-index">02</p>
+            <h2>大切にしていること</h2>
+            <h3>明るさ、やさしさ、そしてちょうどいい心地よさ。</h3>
+            <p>
+              私たちが大切にしているのは、気取らずに過ごせる雰囲気と、また来たくなる心地よさです。店内は明るく、やわらかな空気を感じられる空間に。
+            </p>
+            <p>
+              メニューは朝の時間にも、ランチにも、カフェタイムにも寄り添えるよう、親しみやすさと満足感のバランスを意識しています。
+            </p>
+            <p>
+              おしゃれだけれど入りやすい、落ち着けるけれど堅すぎない。そんな「ちょうどよさ」を大切にしながら、毎日訪れたくなるカフェを目指しています。
+            </p>
+          </article>
+        </section>
+
+        <section class="about-block">
+          <figure class="about-block-image">
+            <img src="/images/menu/shop/shop4.jpg" alt="店内のゆったりした空間" loading="lazy" />
+          </figure>
+          <article class="about-block-text">
+            <p class="story-index">03</p>
+            <h2>ここで過ごす時間</h2>
+            <h3>日常の中に、小さなごほうびを。</h3>
+            <p>
+              Cafe de Paris で過ごす時間が、誰かにとっての小さな楽しみになればうれしいと考えています。お気に入りのコーヒーをゆっくり味わう時間。あたたかい料理にほっとするランチタイム。
+            </p>
+            <p>
+              ショッピングの合間や、大切な人と過ごす何気ない会話の時間。ここでは、何か特別なことがなくても、少しだけ気持ちが軽くなる。そんなやさしいひとときをお届けしたいと思っています。
+            </p>
+          </article>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--c-primary);
+    color: var(--c-white);
+    padding: calc(var(--header-h) + 3rem) 0 3rem;
+  }
+
+  .page-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 5%;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-family: var(--f-heading);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .page-hero p {
+    font-size: 1rem;
+    opacity: 0.8;
+    letter-spacing: 0.1em;
+  }
+
+  .about-free {
+    overflow: hidden;
+    background: linear-gradient(
+      to bottom,
+      #f9f8f4 0%,
+      #f7f6f2 48%,
+      #fcfbf8 100%
+    );
+  }
+
+  .about-free-inner {
+    max-width: 1040px;
+    position: relative;
+  }
+
+  .about-top-visual {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-bottom: 4.5rem;
+    overflow: hidden;
+  }
+
+  .about-top-visual img {
+    width: 100%;
+    height: calc(100vh - var(--header-h));
+    min-height: 520px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .about-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+
+  .about-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .about-block--reverse {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .about-block-image {
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 16px 28px rgba(55, 35, 20, 0.08);
+  }
+
+  .about-block-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .about-block-text {
+    background-color: rgba(255, 255, 255, 0.82);
+    padding: 2rem 1.9rem;
+    border-radius: 2px;
+    box-shadow: 0 14px 24px rgba(55, 35, 20, 0.06);
+  }
+
+  .about-block--reverse .about-block-image {
+    order: 2;
+  }
+
+  .story-index {
+    font-family: var(--f-heading);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--c-text-light);
+    margin-bottom: 0.45rem;
+  }
+
+  .about-block-text h2 {
+    font-size: 1.45rem;
+    color: var(--c-primary);
+    margin-bottom: 0.45rem;
+    line-height: 1.5;
+  }
+
+  .about-block-text h3 {
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 0.9rem;
+    color: var(--c-text);
+    font-weight: 500;
+  }
+
+  .about-block-text p {
+    font-size: 0.94rem;
+    line-height: 2.02;
+    color: var(--c-text);
+    margin-bottom: 0.7rem;
+  }
+
+  .about-block-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-top-visual img {
+      height: 70vh;
+      min-height: 360px;
+    }
+
+    .about-sections {
+      gap: 3rem;
+    }
+
+    .about-block,
+    .about-block--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .about-block-text {
+      padding: 1.35rem 1.15rem;
+    }
+
+    .about-block-text h2 {
+      font-size: 1.25rem;
+    }
+
+    .about-block-text h3 {
+      font-size: 0.94rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-block-text p {
+      font-size: 0.9rem;
+      line-height: 1.95;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-sections {
+      gap: 2.2rem;
+    }
+
+    .about-block,
+    .about-block--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .about-block-image img {
+      aspect-ratio: 1 / 1.05;
+    }
+
+    .about-block-text {
+      padding: 1rem 0.9rem;
+    }
+
+    .story-index {
+      font-size: 0.72rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-block-text h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-block-text h3 {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      margin-bottom: 0.55rem;
+    }
+
+    .about-block-text p {
+      font-size: 0.8rem;
+      line-height: 1.78;
+      margin-bottom: 0.45rem;
+    }
+  }
+</style>

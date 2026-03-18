@@ -1,0 +1,108 @@
+---
+import { newsItems } from '../data/news';
+---
+
+<section id="news" class="section news-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title-en">News</h2>
+      <p class="section-title-ja">ニュース</p>
+    </div>
+
+    <div class="news-list">
+      {newsItems.map((item) => (
+        <a href={item.href} class="news-item">
+          <time datetime={item.date} class="news-date">{item.dateFormatted}</time>
+          <p class="news-title">{item.title}</p>
+          <span class="news-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="news-more">
+      <a href="#" class="btn btn--outline">MORE</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .news-list {
+    margin-bottom: 2.5rem;
+  }
+
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--c-border);
+    text-decoration: none;
+    color: var(--c-text);
+    transition: color var(--duration);
+  }
+
+  .news-item:first-child {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .news-item:hover {
+    color: var(--c-primary);
+  }
+
+  .news-date {
+    flex-shrink: 0;
+    display: inline-block;
+    width: 110px;
+    padding: 0.4rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--c-white);
+    background-color: var(--c-primary);
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  .news-title {
+    flex: 1;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .news-arrow {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--c-accent);
+    transition: transform var(--duration);
+  }
+
+  .news-item:hover .news-arrow {
+    transform: translateX(4px);
+  }
+
+  .news-more {
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .news-item {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1rem 0;
+    }
+
+    .news-date {
+      width: 95px;
+      font-size: 0.8rem;
+    }
+
+    .news-title {
+      flex-basis: calc(100% - 110px);
+      font-size: 0.9rem;
+    }
+
+    .news-arrow {
+      display: none;
+    }
+  }
+</style>

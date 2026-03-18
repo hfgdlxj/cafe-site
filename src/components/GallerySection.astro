@@ -1,0 +1,265 @@
+---
+import { galleryImages } from '../data/menu';
+---
+
+<section id="gallery" class="section gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title-en">Gallery</h2>
+      <p class="section-title-ja">ギャラリー</p>
+    </div>
+  </div>
+
+  <div class="gallery-wrapper">
+    <div class="gallery-track" id="gallery-track">
+      {galleryImages.map((img) => (
+        <div class="gallery-slide">
+          <img src={img.src} alt={img.alt} loading="lazy" />
+          <p class="gallery-caption">{img.productNameJa}</p>
+        </div>
+      ))}
+      {/* ループ用のコピー */}
+      {galleryImages.slice(0, 3).map((img) => (
+        <div class="gallery-slide gallery-slide--copy">
+          <img src={img.src} alt={`${img.alt}（コピー）`} loading="lazy" />
+          <p class="gallery-caption">{img.productNameJa}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="gallery-controls">
+    <div class="gallery-nav-buttons">
+      <button class="gallery-btn" id="gallery-prev" type="button" aria-label="前の画像へ">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="gallery-btn" id="gallery-next" type="button" aria-label="次の画像へ">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+    <div class="gallery-dots" id="gallery-dots">
+      {galleryImages.map((img, index) => (
+        <button
+          class:list={['gallery-dot', { 'is-active': index === 0 }]}
+          type="button"
+          data-index={index}
+          aria-label={`${img.productNameJa}へ移動`}
+        ></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('gallery-track');
+  const prevBtn = document.getElementById('gallery-prev');
+  const nextBtn = document.getElementById('gallery-next');
+  const dotButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#gallery-dots .gallery-dot')
+  );
+
+  if (track) {
+    const slides = track.querySelectorAll('.gallery-slide:not(.gallery-slide--copy)');
+    const totalOriginal = slides.length;
+    let currentIndex = 0;
+    let autoInterval: ReturnType<typeof setInterval>;
+
+    function getSlideWidth(): number {
+      const firstSlide = track!.querySelector('.gallery-slide') as HTMLElement;
+      if (!firstSlide) return 0;
+      const style = getComputedStyle(firstSlide);
+      return firstSlide.offsetWidth + parseFloat(style.marginRight);
+    }
+
+    function scrollToIndex(index: number, smooth = true) {
+      const slideW = getSlideWidth();
+      if (smooth) {
+        track!.style.transition = 'transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94)';
+      } else {
+        track!.style.transition = 'none';
+      }
+      track!.style.transform = `translateX(${-index * slideW}px)`;
+      currentIndex = index;
+      updateActiveDot();
+    }
+
+    function updateActiveDot() {
+      const activeIndex = ((currentIndex % totalOriginal) + totalOriginal) % totalOriginal;
+      dotButtons.forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === activeIndex);
+      });
+    }
+
+    function startAutoScroll() {
+      if (autoInterval) clearInterval(autoInterval);
+      autoInterval = setInterval(() => {
+        const next = currentIndex + 1;
+        if (next >= totalOriginal) {
+          scrollToIndex(totalOriginal, true);
+          setTimeout(() => scrollToIndex(0, false), 460);
+        } else {
+          scrollToIndex(next, true);
+        }
+      }, 3000);
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      clearInterval(autoInterval);
+      if (currentIndex <= 0) {
+        scrollToIndex(totalOriginal, false);
+        setTimeout(() => scrollToIndex(totalOriginal - 1, true), 30);
+      } else {
+        scrollToIndex(currentIndex - 1, true);
+      }
+      startAutoScroll();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      clearInterval(autoInterval);
+      const next = currentIndex + 1;
+      if (next >= totalOriginal) {
+        scrollToIndex(totalOriginal, true);
+        setTimeout(() => scrollToIndex(0, false), 460);
+      } else {
+        scrollToIndex(next, true);
+      }
+      startAutoScroll();
+    });
+
+    dotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        clearInterval(autoInterval);
+        const target = Number(btn.dataset.index ?? '0');
+        scrollToIndex(target, true);
+        startAutoScroll();
+      });
+    });
+
+    startAutoScroll();
+  }
+</script>
+
+<style>
+  .gallery-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-top: -1rem;
+    padding: 0 5%;
+  }
+
+  .gallery-track {
+    display: flex;
+  }
+
+  .gallery-slide {
+    flex-shrink: 0;
+    width: 380px;
+    margin-right: 12px;
+  }
+
+  .gallery-slide img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .gallery-caption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--c-text);
+    text-align: left;
+  }
+
+  .gallery-controls {
+    position: relative;
+    max-width: var(--max-w);
+    margin: 1rem auto 0;
+    padding: 0 5%;
+    min-height: 44px;
+  }
+
+  .gallery-nav-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .gallery-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-white);
+    color: var(--c-text);
+    border: 1px solid var(--c-border);
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--duration);
+  }
+
+  .gallery-btn:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+
+  .gallery-dots {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .gallery-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background-color: #d7d7d7;
+    cursor: pointer;
+    transition: all var(--duration);
+  }
+
+  .gallery-dot:hover {
+    background-color: #b8b8b8;
+  }
+
+  .gallery-dot.is-active {
+    width: 12px;
+    height: 12px;
+    background-color: transparent;
+    border: 2px solid #d8cc7d;
+  }
+
+  @media (max-width: 768px) {
+    .gallery-slide {
+      width: 280px;
+    }
+
+    .gallery-slide img {
+      height: 190px;
+    }
+
+    .gallery-caption {
+      font-size: 0.84rem;
+      margin-top: 0.45rem;
+    }
+
+    .gallery-controls {
+      margin-top: 0.8rem;
+      min-height: 40px;
+    }
+
+    .gallery-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 0.9rem;
+    }
+  }
+</style>

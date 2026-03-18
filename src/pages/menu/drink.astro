@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuDetailPage from '../../components/MenuDetailPage.astro';
+import { menuPageContents } from '../../data/menu';
+---
+
+<BaseLayout title="ドリンクメニュー | Café de PARIS">
+  <MenuDetailPage content={menuPageContents.drink} />
+</BaseLayout>

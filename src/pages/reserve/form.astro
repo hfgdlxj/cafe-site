@@ -1,0 +1,397 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="フォーム予約 | Café de PARIS">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Reserve Form</h1>
+      <p>フォーム予約</p>
+    </div>
+  </div>
+
+  <section class="section reserve-form-page">
+    <div class="container reserve-form-wrap">
+      <div class="form-status" id="form-status" hidden>
+        ご予約リクエストを受け付けました。<br />
+        この時点では予約はまだ確定しておりません。空席確認後、店舗よりご連絡いたします。
+      </div>
+
+      <form
+        class="reserve-form"
+        method="post"
+        action="https://formsubmit.co/hfgdlxj@163.com"
+        accept-charset="UTF-8"
+      >
+        <input type="hidden" name="_subject" value="【Café de PARIS】フォーム予約" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" id="form-next" value="" />
+        <input type="text" name="_honey" class="honey-field" tabindex="-1" autocomplete="off" />
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="member-id">会員番号</label>
+          </div>
+          <p class="form-help">会員IDをご入力ください。会員番号がない方は空欄でも送信できます。</p>
+          <input id="member-id" name="memberId" type="text" placeholder="会員番号" />
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="visit-date">ご来店予定日</label>
+          </div>
+          <p class="form-help">
+            ご来店予定日をお選びください。混雑時はご希望に添えない場合がございます。
+          </p>
+          <input id="visit-date" name="visitDate" type="date" required />
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="visit-hour">ご来店予定時間（入店時間）</label>
+          </div>
+          <p class="form-help">お席の状況により前後する場合がございます。あらかじめご了承ください。</p>
+          <div class="time-inputs">
+            <select id="visit-hour" name="visitHour" aria-label="来店時" required>
+              <option value="">--</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+            </select>
+            <span>時</span>
+            <select name="visitMinute" aria-label="来店分" required>
+              <option value="00">00</option>
+              <option value="15">15</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+            </select>
+            <span>分〜</span>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="name">ご予約のお名前</label>
+          </div>
+          <p class="form-help">お名前はフルネームでご入力ください。</p>
+          <input id="name" name="name" type="text" placeholder="ご予約者様のお名前" required />
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="email">メールアドレス</label>
+          </div>
+          <p class="form-help">確認のご連絡に使用します。受信可能なアドレスをご入力ください。</p>
+          <input id="email" name="email" type="email" placeholder="example@example.com" required />
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="optional">任意</span>
+            <label for="phone">電話番号</label>
+          </div>
+          <input id="phone" name="phone" type="tel" placeholder="03-1234-5678" />
+        </div>
+
+        <div class="form-item">
+          <div class="form-label-row">
+            <span class="required">必須</span>
+            <label for="guests">ご予約人数</label>
+          </div>
+          <p class="form-help">1組10名様まで受付しています。11名以上はお電話にてご相談ください。</p>
+          <div class="guest-input">
+            <input id="guests" name="guests" type="number" min="1" max="10" placeholder="--" required />
+            <span>名</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">上記の内容で送信する</button>
+
+        <div class="captcha-placeholder">
+          送信完了後も予約は未確定です。店舗からの「予約確定」連絡をもって予約成立となります。
+        </div>
+      </form>
+
+      <section class="notice-box">
+        <h2>ご注意事項</h2>
+        <ul>
+          <li>フォーム送信時点では予約は未確定です。空席確認後に確定可否をご連絡いたします。</li>
+          <li>満席の場合は、日時変更のご相談をお願いする場合がございます。</li>
+          <li>通常は営業時間内に順次ご連絡いたします。混雑時はご返信までお時間をいただく場合がございます。</li>
+          <li>当日のキャンセル・変更はお電話にてご連絡ください。</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const statusBox = document.getElementById('form-status');
+  const nextInput = document.getElementById('form-next') as HTMLInputElement | null;
+  const isSent = new URLSearchParams(window.location.search).get('sent') === '1';
+  const cleanPath = window.location.pathname.replace(/\/$/, '');
+
+  if (nextInput) {
+    nextInput.value = `${window.location.origin}${cleanPath}?sent=1`;
+  }
+
+  if (statusBox && isSent) {
+    statusBox.hidden = false;
+  }
+</script>
+
+<style>
+  .page-hero {
+    background-color: var(--c-primary);
+    color: var(--c-white);
+    padding: calc(var(--header-h) + 3rem) 0 3rem;
+  }
+
+  .page-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 5%;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-family: var(--f-heading);
+    font-size: clamp(2.3rem, 5vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+
+  .page-hero p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    letter-spacing: 0.08em;
+  }
+
+  .reserve-form-page {
+    background-color: #f8f8f8;
+  }
+
+  .reserve-form-wrap {
+    max-width: 760px;
+  }
+
+  .reserve-form {
+    background-color: var(--c-white);
+    border: 1px solid #e8e8e8;
+    padding: 2rem 2rem 1.75rem;
+  }
+
+  .form-status {
+    margin-bottom: 1rem;
+    border: 1px solid #bcd6c6;
+    background-color: #f1fbf4;
+    color: #2b5b3e;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    padding: 0.8rem 1rem;
+  }
+
+  .form-item {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .form-item:last-of-type {
+    margin-bottom: 1.6rem;
+  }
+
+  .form-label-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .form-label-row label {
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: #28395b;
+  }
+
+  .required,
+  .optional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    height: 1.3rem;
+    padding: 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .required {
+    background-color: #27395b;
+    color: #fff;
+  }
+
+  .optional {
+    background-color: #efefef;
+    color: #555;
+  }
+
+  .form-help {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 0.55rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    border: 1px solid #d9d9d9;
+    background-color: #fff;
+    font-size: 0.95rem;
+    padding: 0.62rem 0.68rem;
+    color: #333;
+    border-radius: 2px;
+  }
+
+  .honey-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .time-inputs select {
+    width: 6.5rem;
+  }
+
+  .time-inputs span {
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  .guest-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .guest-input input {
+    width: 7rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background-color: #fff;
+    color: #1f2f4d;
+    border: 1px solid #1f2f4d;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.15rem;
+    transition: all var(--duration);
+  }
+
+  .submit-btn:hover {
+    background-color: #1f2f4d;
+    color: #fff;
+  }
+
+  .captcha-placeholder {
+    max-width: 360px;
+    margin: 0 auto;
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    font-size: 0.72rem;
+    color: #777;
+    line-height: 1.6;
+    text-align: center;
+    padding: 0.8rem 0.75rem;
+  }
+
+  .notice-box {
+    margin-top: 1.25rem;
+    background-color: #fff;
+    border: 1px solid #e8e8e8;
+    padding: 1.3rem 1.35rem;
+  }
+
+  .notice-box h2 {
+    font-size: 1rem;
+    color: #fff;
+    background-color: #27395b;
+    padding: 0.55rem 0.8rem;
+    margin: -1.3rem -1.35rem 1rem;
+    text-align: center;
+  }
+
+  .notice-box ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-left: 0.1rem;
+  }
+
+  .notice-box li {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #4f4f4f;
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .notice-box li::before {
+    content: '※';
+    position: absolute;
+    left: 0;
+    color: #b44141;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .reserve-form {
+      padding: 1.35rem 1rem 1.2rem;
+    }
+
+    .form-item {
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-label-row label {
+      font-size: 0.95rem;
+    }
+
+    .time-inputs select {
+      width: 5.8rem;
+    }
+
+    .submit-btn {
+      font-size: 0.94rem;
+    }
+  }
+</style>

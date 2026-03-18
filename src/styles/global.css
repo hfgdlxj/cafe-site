@@ -1,0 +1,251 @@
+@charset "UTF-8";
+
+/* ============================
+ * デザイントークン
+ * ============================ */
+:root {
+  --c-primary: #2b3c5e;
+  --c-primary-light: #3d5a80;
+  --c-primary-dark: #1e2d47;
+  --c-accent: #c8956c;
+  --c-accent-light: #d4a882;
+  --c-accent-dark: #b07d54;
+  --c-bg: #fdfbf7;
+  --c-bg-alt: #f4efe8;
+  --c-text: #3a3632;
+  --c-text-light: #8a8580;
+  --c-text-inverse: #ffffff;
+  --c-white: #ffffff;
+  --c-border: #e8e2d9;
+
+  --f-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --f-body: -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, Meiryo, sans-serif;
+
+  --header-h: 72px;
+  --max-w: 1200px;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration: 0.3s;
+}
+
+/* ============================
+ * リセット
+ * ============================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  font-family: var(--f-body);
+  color: var(--c-text);
+  background-color: var(--c-bg);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ============================
+ * タイポグラフィ
+ * ============================ */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+}
+
+/* ============================
+ * レイアウト共通
+ * ============================ */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+/* ============================
+ * セクションタイトル共通
+ * ============================ */
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-title-en {
+  font-family: var(--f-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  color: var(--c-primary);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.section-title-ja {
+  font-size: 1.05rem;
+  color: var(--c-accent);
+  font-weight: 700;
+  margin-top: 0.25rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.75rem;
+}
+
+.section-title-ja::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background-color: var(--c-accent);
+}
+
+.section-header--right {
+  text-align: right;
+}
+
+.section-header--right .section-title-ja::after {
+  left: auto;
+  right: 0;
+}
+
+.section-header--center {
+  text-align: center;
+}
+
+.section-header--center .section-title-ja::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ============================
+ * ボタン共通
+ * ============================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  transition: all var(--duration) var(--ease-out);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background-color: var(--c-primary);
+  color: var(--c-text-inverse);
+  border: 2px solid var(--c-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--c-primary-light);
+  border-color: var(--c-primary-light);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--c-primary);
+  border: 2px solid var(--c-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--c-primary);
+  color: var(--c-text-inverse);
+}
+
+.btn--accent {
+  background-color: var(--c-accent);
+  color: var(--c-white);
+  border: 2px solid var(--c-accent);
+}
+
+.btn--accent:hover {
+  background-color: var(--c-accent-dark);
+  border-color: var(--c-accent-dark);
+}
+
+.btn--white-outline {
+  background-color: transparent;
+  color: var(--c-white);
+  border: 2px solid var(--c-white);
+}
+
+.btn--white-outline:hover {
+  background-color: var(--c-white);
+  color: var(--c-primary);
+}
+
+/* ============================
+ * ユーティリティ
+ * ============================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================
+ * レスポンシブ基盤
+ * ============================ */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 56px;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+}

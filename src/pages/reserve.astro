@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const phoneNumber = '03-3982-3533';
+const contactFormUrl = '/reserve/form';
+const lineAccountUrl = '#';
+---
+
+<BaseLayout title="ご予約 | Café de PARIS">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Reserve</h1>
+      <p>ご予約</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container reserve-content">
+      <div class="reserve-info">
+        <h2>ご予約について</h2>
+        <p>
+          事前予約をおすすめします。<br />
+          <br />
+          予約なしでのご利用も可能ですが、利用者数により入室を制限してしまうことがあります。
+        </p>
+
+        <div class="reserve-details">
+          <div class="reserve-detail-item">
+            <h3><i class="fa-solid fa-phone"></i> 電話で予約する</h3>
+            <p class="reserve-phone">{phoneNumber}</p>
+            <p class="reserve-note">受付時間：06:00 ~ 22:00</p>
+          </div>
+
+          <div class="reserve-detail-item">
+            <h3><i class="fa-regular fa-pen-to-square"></i> フォームで予約する</h3>
+            <p>
+              <a href={contactFormUrl} class="reserve-link">お問い合わせフォームはこちら</a>
+            </p>
+            <p class="reserve-note">24時間受付（返信は営業時間内）</p>
+          </div>
+
+          <div class="reserve-detail-item">
+            <h3><i class="fa-brands fa-line"></i> Lineで予約する</h3>
+            <p>
+              <a href={lineAccountUrl} class="reserve-link">LINE公式アカウントはこちら</a>
+            </p>
+            <p class="reserve-note">友だち追加後にメッセージでご予約いただけます</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reserve-cta">
+        <p>お気軽にお問い合わせください</p>
+        <div class="reserve-cta-buttons">
+          <a href={`tel:${phoneNumber}`} class="btn btn--primary">
+            <i class="fa-solid fa-phone"></i> 電話で予約する
+          </a>
+          <a href={contactFormUrl} class="btn btn--outline">
+            <i class="fa-regular fa-pen-to-square"></i> フォームで予約する
+          </a>
+          <a href={lineAccountUrl} class="btn btn--accent">
+            <i class="fa-brands fa-line"></i> Lineで予約する
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--c-primary);
+    color: var(--c-white);
+    padding: calc(var(--header-h) + 3rem) 0 3rem;
+  }
+
+  .page-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 5%;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-family: var(--f-heading);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  .page-hero p {
+    font-size: 1rem;
+    opacity: 0.8;
+    letter-spacing: 0.1em;
+  }
+
+  .reserve-content {
+    max-width: 720px;
+  }
+
+  .reserve-info h2 {
+    font-size: 1.4rem;
+    color: var(--c-primary);
+    margin-bottom: 1rem;
+  }
+
+  .reserve-info > p {
+    line-height: 2;
+    margin-bottom: 2.5rem;
+  }
+
+  .reserve-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .reserve-detail-item {
+    padding: 1.5rem;
+    background-color: var(--c-bg-alt);
+    border-radius: 4px;
+  }
+
+  .reserve-detail-item h3 {
+    font-size: 1rem;
+    color: var(--c-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .reserve-phone {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--c-primary);
+    letter-spacing: 0.04em;
+  }
+
+  .reserve-note {
+    font-size: 0.85rem;
+    color: var(--c-text-light);
+    margin-top: 0.35rem;
+  }
+
+  .reserve-link {
+    color: var(--c-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .reserve-link:hover {
+    opacity: 0.75;
+  }
+
+  .reserve-cta {
+    margin-top: 3rem;
+    text-align: center;
+    padding: 2.5rem;
+    border: 2px solid var(--c-border);
+    border-radius: 4px;
+  }
+
+  .reserve-cta p {
+    margin-bottom: 1.25rem;
+    color: var(--c-text-light);
+  }
+
+  .reserve-cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .reserve-cta-buttons .btn {
+    width: 100%;
+  }
+</style>
